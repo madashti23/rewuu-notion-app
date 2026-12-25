@@ -1,0 +1,18 @@
+{
+  "name": "rewuu-notion-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rewuu Feedback Forms for Notion: a zero-dependency Cloudflare Worker implementing a public Notion OAuth 2.0 integration that sends completed customer feedback conversations into a Notion database.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "scan:wording": "node scripts/wording-scan.mjs",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
+  },
+  "dependencies": {}
+}

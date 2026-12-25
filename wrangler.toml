@@ -1,0 +1,21 @@
+# Cloudflare Worker configuration for Rewuu Feedback Forms for Notion.
+# Free plan only: one Worker, optional KV namespace, zero paid features, zero dependencies.
+
+name = "rewuu-notion-app"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Public HTTPS callback URL registered with the Notion connection (not a secret).
+REDIRECT_URI = "https://rewuu-notion-app.madashti23.workers.dev/oauth/callback"
+
+# KV namespace that stores Notion workspace connections (access token per workspace).
+[[kv_namespaces]]
+binding = "NOTION_KV"
+id = "791f8c3500794370bd3b54ea7e0ab122"
+
+# Secrets — set with `npx wrangler secret put <NAME>` and never commit them:
+#   NOTION_CLIENT_ID       OAuth client ID from the Notion connection settings
+#   NOTION_CLIENT_SECRET   OAuth client secret from the Notion connection settings
+#   REWUU_SYNC_SECRET      Shared secret for POST /webhooks/rewuu (Bearer or HMAC-SHA256)
